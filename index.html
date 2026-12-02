@@ -1,113 +1,151 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-type="service">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="kgr5013의 개인 포트폴리오">
+  <meta name="description" content="김경렬의 개인 포트폴리오">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
   <title>kgr5013 | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="site-header">
-    <nav class="nav container">
+    <nav class="nav container" aria-label="주 메뉴">
       <a class="logo" href="#home">kgr5013</a>
-      <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">
+      <button class="nav-toggle" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="nav-links">
         <span></span>
         <span></span>
         <span></span>
       </button>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#contact">연락처</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <section id="home" class="hero">
+  <main id="main" tabindex="-1">
+    <section id="home" class="hero" data-enter>
       <div class="container hero-inner">
-        <p class="hero-greeting">안녕하세요 👋</p>
-        <h1>저는 <span class="highlight">김경렬</span>입니다.</h1>
-        <p class="hero-desc">
-          아이디어를 코드로 옮기는 것을 좋아하는 개발자입니다.<br>
-          실용적인 솔루션을 지향하며 발전해 나가겠습니다.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
-          <a class="btn btn-outline" href="https://github.com/kgr5013" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="hero-intro">
+          <h1>김경렬</h1>
+          <p class="hero-role">개발자 지망생</p>
+          <p class="hero-desc">팀원을 찾고 초대하는 서비스에서 검색·추천 API를 만들고, React 화면까지 연결했습니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
+            <a class="btn btn-outline" href="https://github.com/kgr5013" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <img class="hero-photo" src="assets/images/profile.jpg" alt="김경렬 프로필 사진" width="996" height="1280">
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">프로젝트</h2>
+        <div class="project-list">
+
+          <details class="project-card">
+            <summary>
+              <h3 class="project-summary">
+                <img class="project-thumbnail" src="assets/images/piece-team-search.png" alt="PIECE 팀원 검색 필터와 결과 목록" width="2160" height="1860" loading="lazy">
+                <span>
+                  PIECE
+                  <span class="project-summary-text">학습 수준과 활동 조건에 맞춰 팀원을 찾는 플랫폼</span>
+                </span>
+              </h3>
+            </summary>
+            <div class="project-detail">
+              <h4>프로젝트 설명</h4>
+              <p>PIECE는 비전공자 취업 준비생이 팀 프로젝트를 찾고 함께할 팀원을 구할 수 있는 팀 빌딩·Q&amp;A 플랫폼입니다. 학습 이력을 바탕으로 수준에 맞는 프로젝트를 추천하고, 협업 방식과 활동 시간으로 팀원을 찾을 수 있습니다. 프로젝트 지원과 팀원 초대는 요청함에서 관리할 수 있습니다.</p>
+              <h4>맡은 역할</h4>
+              <p>팀원 검색·필터와 프로젝트·팀원 추천 API를 구현했습니다. 팀원 검색은 레벨, 협업 방식, 활동 시간을 조건으로 조회하고, 홈에서는 사용자의 레벨에 맞는 모집 중 프로젝트를 보여주도록 연동했습니다.</p>
+              <p>팀원 초대 API에는 모집 상태와 중복 초대 여부를 확인하는 로직을 넣었습니다. React로 팀원 찾기 화면과 초대 모달을 구성하고, 참여·초대 요청을 조회하는 요청함 화면을 API에 연결했습니다.</p>
+              <h4>사용 기술</h4>
+              <p><strong>React</strong>로 팀원 검색 필터와 초대 모달을 구성하고, 요청함에 받은 요청과 보낸 요청을 표시했습니다.</p>
+              <p><strong>Node.js · Express</strong>로 레벨 기반 추천 API와 초대 API를 구현하고, 초대할 때 프로젝트의 모집 상태와 중복 초대 여부를 확인했습니다.</p>
+              <p><strong>MySQL</strong>에서 레벨·협업 방식·활동 시간 조건을 조합해 팀원을 조회하고, 검색 결과를 페이지 단위로 반환했습니다.</p>
+              <div class="project-links">
+                <a href="https://youtu.be/tGEAS_kq7K4">소개 영상</a>
+                <a href="assets/documents/piece-portfolio.pdf" target="_blank" rel="noopener noreferrer">포트폴리오 PDF</a>
+                <a href="https://github.com/kgr5013/PIECE" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card">
+            <summary>
+              <h3 class="project-summary">
+                <img class="project-thumbnail" src="assets/images/ai-compass-analysis.jpg" alt="AI 나침반의 학생 AI 사용 기록 분석 화면" width="760" height="387" loading="lazy">
+                <span>
+                  AI 나침반
+                  <span class="project-summary-text">수행평가 단계별 AI 사용을 관리하는 앱</span>
+                </span>
+              </h3>
+            </summary>
+            <div class="project-detail">
+              <h4>프로젝트 설명</h4>
+              <p>중·고등학교 수행평가에서 단계별 AI 사용을 관리하는 모바일 앱입니다. 학생은 허용된 단계에서 앱 안의 브라우저로 AI 도구를 사용하고, 교사는 대시보드에서 사용 기록을 확인할 수 있습니다.</p>
+              <!-- AI 나침반 담당 기능 추가 위치 -->
+              <div class="project-links">
+                <a href="https://youtu.be/Xk3Bor8UL6A">소개 영상</a>
+                <a href="assets/documents/ai-compass-presentation.pdf" target="_blank" rel="noopener noreferrer">발표 자료 PDF</a>
+                <a href="https://github.com/kgr5013/CapstoneDesign" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+              </div>
+            </div>
+          </details>
+          <!-- 새 영상이 준비되면 해당 링크에 href="영상 주소"를 추가하세요. -->
+          <details class="project-card" hidden>
+            <summary>
+              <h3>프로젝트 3</h3>
+            </summary>
+            <div class="project-detail">
+              <h4>프로젝트 설명</h4>
+              <p><!-- 프로젝트 소개 작성 --></p>
+              <h4>맡은 역할</h4>
+              <p><!-- 담당 기능 작성 --></p>
+              <div class="project-links">
+                <a>소개 영상</a>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
-      <div class="hero-bg" aria-hidden="true"></div>
     </section>
 
     <section id="about" class="section">
       <div class="container">
-        <h2 class="section-title">About</h2>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              새로운 기술을 배우고, 문제를 해결하며, 결과물을 공유하는 과정을 즐깁니다.
-            </p>
+        <h2 class="section-title">소개</h2>
+        <p class="about-text">사용자가 원하는 결과를 쉽게 찾도록 설계하고, 이를 API로 구현하는 데 관심이 있습니다.</p>
+        <ul class="skill-list">
+          <li>Java</li>
+          <li>React</li>
+          <li>Spring Boot</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
+        <dl class="about-credentials">
+          <div>
+            <dt>학력</dt>
+            <dd>강원대학교 AI소프트웨어학과 졸업</dd>
           </div>
-          <ul class="skill-list">
-            <li>Java</li>
-            <li>React</li>
-            <li>Spring boot</li>
-            <li>Git & GitHub</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <div class="project-grid">
-          <article class="project-card">
-            <h3>수행평가 AI 관리 앱</h3>
-            <p>중·고등학생의 올바른 AI 사용을 위한 수행평가 관리 모바일 애플리케이션</p>
-            <P>인앱 브라우저를 통해 AI를 허용 및 비허용하며 수행평가를 진행 할 수 있고,</P>
-            <P>교사에게 학생의 AI 사용 로그를 기반으로 분석한 대쉬보드를 제공합니다.</P>
-            
-            <video controls width="100%">
-              <source src="capstone_vid.mp4" type="video/mp4">
-              브라우저가 영상을 지원하지 않습니다.
-            </video>
-            
-            <div class="project-links">
-              <a href="https://youtu.be/Xk3Bor8UL6A" target="_blank" rel="noopener noreferrer">Live</a>
-              <a href="https://github.com/kgr5013/CapstoneDesign" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </article>
-          <article class="project-card">
-            <h3>프로젝트 2</h3>
-            <p>두 번째 프로젝트 설명.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" rel="noopener noreferrer">Live</a>
-              <a href="https://github.com/kgr5013" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </article>
-          <article class="project-card">
-            <h3>프로젝트 3</h3>
-            <p>세 번째 프로젝트 설명.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" rel="noopener noreferrer">Live</a>
-              <a href="https://github.com/kgr5013" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </article>
-        </div>
+          <div>
+            <dt>수상</dt>
+            <dd>
+              2024 AI를 활용한 상상아이디어톤 최우수상 (교내대회)
+              <p>팀장을 맡아 AI를 활용한 이안류 예측 시스템을 제안하고 발표했습니다.</p>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 
     <section id="contact" class="section">
-      <div class="container contact-inner">
-        <h2 class="section-title">Contact</h2>
+      <div class="container">
+        <h2 class="section-title">연락처</h2>
         <div class="contact-links">
+          <a>010-5013-6147</a>
           <a href="mailto:kgr5013@naver.com">kgr5013@naver.com</a>
           <a href="https://github.com/kgr5013" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
@@ -115,7 +153,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">  
+  <footer class="site-footer">
     <div class="container">
       <p>&copy; <span id="year"></span> kgr5013. Built with GitHub Pages.</p>
     </div>
